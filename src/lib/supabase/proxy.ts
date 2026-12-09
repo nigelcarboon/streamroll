@@ -36,6 +36,11 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/login") ||
     request.nextUrl.pathname.startsWith("/auth");
 
+  // The daily keep-awake ping runs without a signed-in user.
+  if (request.nextUrl.pathname === "/api/keep-awake") {
+    return supabaseResponse;
+  }
+
   if (!user && !isAuthRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
