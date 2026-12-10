@@ -46,3 +46,38 @@ body {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+/* Landing page film strip: sprocket holes and a slow sideways roll. */
+.sprockets {
+  /* A row of small rounded holes, drawn as dots in the line colour. */
+  background-image: radial-gradient(
+    ellipse 5px 4px at center,
+    var(--color-line) 98%,
+    transparent 100%
+  );
+  background-size: 22px 100%;
+  background-repeat: repeat-x;
+}
+
+@keyframes roll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.roll {
+  animation: roll 48s linear infinite;
+}
+
+.film:hover .roll {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll {
+    animation: none;
+  }
+}

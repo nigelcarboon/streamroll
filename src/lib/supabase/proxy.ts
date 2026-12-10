@@ -36,6 +36,16 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/login") ||
     request.nextUrl.pathname.startsWith("/auth");
 
+  // The landing page is public. Signed-in people go straight to the app.
+  if (request.nextUrl.pathname === "/") {
+    if (user) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/roster";
+      return NextResponse.redirect(url);
+    }
+    return supabaseResponse;
+  }
+
   if (!user && !isAuthRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
